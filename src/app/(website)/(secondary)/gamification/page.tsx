@@ -47,9 +47,8 @@ export default function GamificationPage() {
               <Heading level={4}>Redeemable Awards</Heading>
             </div>
             <Typography variant="medium">
-              Redeem your points for special awards, from conference merchandise
-              to sponsor giveaways. Show off your awards on your social media
-              profile!
+              Redeem your points for special awards and sponsor giveaways. Show
+              off your awards on your social media profile!
             </Typography>
           </Card>
 

@@ -14,10 +14,8 @@ import Link from "next/link";
 import auditorium from "~/assets/images/venue/auditorium.jpg";
 import { SchroddySticker } from "~/components/atoms/schroddy-sticker";
 import { getCacheTag, sanityFetch } from "~/lib/sanity-fetch";
-import { Button } from "~/components/ui/button";
 import ImageGrid from "~/components/molecules/image-grid";
 
-import tShirt from "~/assets/images/osday26/tee.png";
 import { FreeText } from "~/components/molecules/free-text";
 import { ThankYouMessage } from "~/assets/texts";
 
@@ -91,36 +89,6 @@ export default async function HomePage() {
       <FreeText heading="Event Highlights">
         <ThankYouMessage />
       </FreeText>
-
-      <SectionContainer withBackground>
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-5">
-          <div className="relative order-2 aspect-square md:order-1 md:col-span-2">
-            <Image
-              src={tShirt}
-              alt="Tee with Your Ticket"
-              fill
-              className="rounded-md object-cover"
-            />
-          </div>
-          <div className="order-1 space-y-4 md:order-2 md:col-span-3">
-            <Heading level={2}>Tee with Your Ticket</Heading>
-            <Typography>
-              Missed out on the T-shirt at the event? No worries — the Open
-              Source Day T-shirt will be available on our association's online
-              store.
-              <br />
-              <br />
-              Head over to the shop, pick your size, and keep the spirit of this
-              year's edition with you!
-            </Typography>
-            <Button>
-              <Link href="https://shop.schroedinger-hat.org/" target="_blank">
-                Go Shopping!
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </SectionContainer>
 
       <SectionContainer>
         <div className="grid grid-cols-1 gap-8 md:grid-cols-5">
