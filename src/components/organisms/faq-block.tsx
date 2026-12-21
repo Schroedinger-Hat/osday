@@ -23,10 +23,14 @@ interface FaqBlockProps {
 
 async function getFAQs(groupKey: string): Promise<FAQ[]> {
   return sanityFetch(
-    `*[_type == "faq" && groupKey == $groupKey] | order(orderRank asc) {
+    `*[
+      _type == "faq" &&
+      groupKey == $groupKey &&
+      !(question match "shop" || question match "store" || question match "merch*")
+    ] | order(orderRank asc) {
       _id,
       question,
-      answer,
+      "answer": answer[!(pt::text([@]) match "shop" || pt::text([@]) match "store" || pt::text([@]) match "merch*")],
     }`,
     { groupKey },
     {

@@ -212,13 +212,16 @@ export function SearchDialog({ isOpen, onOpenChange }: SearchDialogProps) {
                               </span>
                             )}
                           </div>
-                          {descriptionText && (
-                            <p className="text-sm text-neutral-500 dark:text-neutral-400">
-                              {descriptionText.length > 120
-                                ? `${descriptionText.substring(0, 120)}...`
-                                : descriptionText}
-                            </p>
-                          )}
+                          {descriptionText &&
+                            !/\b(shop|merch|merchandise)\b/i.test(
+                              descriptionText,
+                            ) && (
+                              <p className="text-sm text-neutral-500 dark:text-neutral-400">
+                                {descriptionText.length > 120
+                                  ? `${descriptionText.substring(0, 120)}...`
+                                  : descriptionText}
+                              </p>
+                            )}
                         </div>
                       </div>
                     );
